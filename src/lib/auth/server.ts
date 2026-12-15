@@ -26,8 +26,17 @@ export function createAuth() {
           if (!request) return;
 
           try {
-            const { accessToken } = await getAuth().api.getAccessToken({
-              body: { providerId: "google" },
+            const api = getAuth().api;
+            const accounts = await api.listUserAccounts({
+              headers: request.headers,
+            });
+            const google = accounts.find(
+              (account) => account.providerId === "google",
+            );
+            if (!google) return;
+
+            const { accessToken } = await api.getAccessToken({
+              body: { accountId: google.id },
               headers: request.headers,
             });
             if (!(await revokeGoogleToken(accessToken))) {

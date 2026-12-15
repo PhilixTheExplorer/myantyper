@@ -34,11 +34,7 @@ interface HistoryContextValue {
 }
 
 export type HistorySyncStatus =
-  | "local"
-  | "syncing"
-  | "synced"
-  | "offline"
-  | "error";
+  "local" | "syncing" | "synced" | "offline" | "error";
 
 const HistoryContext = createContext<HistoryContextValue | null>(null);
 

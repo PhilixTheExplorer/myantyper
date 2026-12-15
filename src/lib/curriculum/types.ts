@@ -1,10 +1,5 @@
 export type Track =
-  | "foundation"
-  | "core"
-  | "vowels"
-  | "medials"
-  | "stacking"
-  | "fluency";
+  "foundation" | "core" | "vowels" | "medials" | "stacking" | "fluency";
 
 export type LessonKind = "drill";
 

@@ -23,7 +23,7 @@
   "engines": {
     "node": ">=20"
   },
-  "packageManager": "pnpm@11.27.1",
+  "packageManager": "pnpm@12.29.0",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -38,32 +38,32 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@better-auth/drizzle-adapter": "^1.6.23",
-    "@neondatabase/serverless": "^1.1.0",
-    "better-auth": "^1.6.23",
+    "@better-auth/drizzle-adapter": "^1.7.30",
+    "@neondatabase/serverless": "^1.2.2",
+    "better-auth": "^1.7.30",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "drizzle-orm": "^0.45.2",
-    "idb": "^8.0.3",
-    "lucide-react": "^1.24.0",
-    "next": "16.2.10",
-    "react": "19.2.7",
-    "react-dom": "19.2.7",
-    "tailwind-merge": "^3.6.0"
+    "drizzle-orm": "^0.45.4",
+    "idb": "^8.0.4",
+    "lucide-react": "^1.91.0",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.5.4",
-    "@tailwindcss/postcss": "^4.3.2",
-    "@types/node": "^26.1.1",
-    "@types/react": "^19.2.17",
-    "@types/react-dom": "^19.2.3",
+    "@biomejs/biome": "2.6.11",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "babel-plugin-react-compiler": "1.0.0",
-    "dotenv": "^17.4.2",
-    "drizzle-kit": "^0.31.10",
-    "fake-indexeddb": "^6.2.5",
-    "lefthook": "^2.1.10",
-    "tailwindcss": "^4.3.2",
+    "dotenv": "^18.0.10",
+    "drizzle-kit": "^0.31.11",
+    "fake-indexeddb": "^6.2.9",
+    "lefthook": "^2.3.3",
+    "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
-    "vitest": "^4.1.10"
+    "vitest": "^5.1.2"
   }
 }
