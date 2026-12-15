@@ -3,6 +3,28 @@
 All notable changes to MyanTyper are documented in this file. The project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.3.0] - 2026-12-15
+
+### Added
+
+- Animated hand guidance, keyboard shortcuts for completed lessons and a
+  physical keyboard notice on touch devices.
+- Homepage FAQ and typing test examples explaining speed and accuracy.
+
+### Changed
+
+- Updated search titles, page headings and links across the homepage,
+  lessons, typing test, learner guide and keyboard and Unicode references.
+- Moved hand and sound controls into the practice toolbar and added visual
+  theme previews.
+- Paginated history and reduced unnecessary link prefetching and asset requests.
+
+### Fixed
+
+- Improved long Myanmar passages in Free Type and spacing for stacked marks
+  in Reader mode.
+- Corrected a key in the hand balance lesson.
+
 ## [0.2.0] - 2026-07-24
 
 Optional accounts and cross-device history sync.
