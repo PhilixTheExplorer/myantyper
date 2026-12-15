@@ -39,6 +39,7 @@ export function FreeTypeEntry() {
   return (
     <div>
       <textarea
+        aria-label="Myanmar Unicode text for the typing test"
         value={text}
         wrap="soft"
         spellCheck={false}

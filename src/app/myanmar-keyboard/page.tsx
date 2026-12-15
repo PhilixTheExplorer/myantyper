@@ -12,12 +12,12 @@ import { firstLessonByTrack } from "@/lib/lessons";
 import { techArticleSchema } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Myanmar keyboard: the Windows Visual order layout",
+  title: "Myanmar Keyboard Layout for Windows (Visual Order)",
   description:
     "How the Windows Myanmar (Visual order) keyboard works, how to enable it, and why the front vowel is typed before its consonant.",
   alternates: { canonical: "/myanmar-keyboard" },
   openGraph: {
-    title: "The Myanmar (Visual order) keyboard",
+    title: "Windows Myanmar keyboard layout (Visual order)",
     description:
       "How the standard Windows Myanmar keyboard layout works and how to enable it.",
     url: "/myanmar-keyboard",
@@ -34,14 +34,14 @@ export default function MyanmarKeyboardPage() {
       <JsonLd
         data={techArticleSchema({
           path: "/myanmar-keyboard",
-          headline: "The Myanmar (Visual order) keyboard",
+          headline: "Windows Myanmar keyboard layout (Visual order)",
           description:
             "How the Windows Myanmar (Visual order) keyboard works, how to enable it, and why the front vowel is typed before its consonant.",
         })}
       />
       <ArticleHeader
         eyebrow="Myanmar keyboard"
-        title="The Myanmar (Visual order) keyboard"
+        title="Windows Myanmar keyboard layout (Visual order)"
         lead="MyanTyper teaches the layout that ships with Windows as the default for Myanmar: “Myanmar (Visual order)”, the KBDMYAN keyboard."
       />
 

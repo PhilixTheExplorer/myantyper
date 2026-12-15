@@ -14,6 +14,7 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { HistoryProvider } from "@/components/providers/HistoryProvider";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { JsonLd } from "@/components/ui/JsonLd";
+import { LESSONS } from "@/lib/lessons";
 import { GITHUB_REPO_URL, SITE_NAME, SITE_URL } from "@/lib/site";
 
 const cutiveMono = Cutive_Mono({
@@ -46,14 +47,16 @@ const jetBrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
 });
 
+const homeTitle = "Myanmar Typing Practice & Free Typing Test | MyanTyper";
+const homeDescription = `Practice Myanmar typing online with ${LESSONS.length} free Burmese Unicode lessons. Test your speed and accuracy on the Windows Myanmar keyboard. No ads or sign-up required.`;
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "MyanTyper: Free Open-Source Burmese Typing Practice",
+    default: homeTitle,
     template: "%s · MyanTyper",
   },
-  description:
-    "Free, open-source Burmese typing practice and Myanmar Unicode lessons. Test speed and accuracy on the Windows Myanmar keyboard—no ads, tracking, or required account.",
+  description: homeDescription,
   applicationName: SITE_NAME,
   manifest: "/site.webmanifest",
   alternates: { canonical: "/" },
@@ -61,15 +64,13 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     type: "website",
     url: "/",
-    title: "MyanTyper: Free Open-Source Burmese Typing Practice",
-    description:
-      "Free, open-source Burmese typing practice, Myanmar Unicode lessons, and a typing speed and accuracy test.",
+    title: homeTitle,
+    description: homeDescription,
   },
   twitter: {
     card: "summary_large_image",
-    title: "MyanTyper: Free Open-Source Burmese Typing Practice",
-    description:
-      "Free, open-source Burmese typing practice, Myanmar Unicode lessons, and a typing speed and accuracy test.",
+    title: homeTitle,
+    description: homeDescription,
   },
   icons: {
     icon: [

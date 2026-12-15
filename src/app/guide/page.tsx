@@ -5,12 +5,12 @@ import { firstLessonByTrack } from "@/lib/lessons";
 import { techArticleSchema } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "How to use MyanTyper",
+  title: "How to Learn Myanmar Typing",
   description:
-    "Learn how to practise Myanmar Unicode typing with MyanTyper, including Visual-order input, Keys mode, Reader mode, and Free Type.",
+    "Learn Myanmar typing step by step in English or Burmese. Follow the key hints, practise Visual order and try a passage in Reader mode.",
   alternates: { canonical: "/guide" },
   openGraph: {
-    title: "How to use MyanTyper",
+    title: "How to learn Myanmar typing with MyanTyper",
     description:
       "A bilingual guide to Visual-order Myanmar typing, practice modes, lessons, and Free Type.",
     url: "/guide",
@@ -28,7 +28,7 @@ export default function GuidePage() {
         data={{
           ...techArticleSchema({
             path: "/guide",
-            headline: "How to use MyanTyper",
+            headline: "How to learn Myanmar typing with MyanTyper",
             description:
               "A bilingual guide to Visual-order Myanmar typing, practice modes, lessons, and Free Type.",
           }),

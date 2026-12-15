@@ -9,12 +9,12 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { techArticleSchema } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Myanmar Unicode explained: Unicode vs Zawgyi",
+  title: "Myanmar Unicode Typing and How It Differs from Zawgyi",
   description:
-    "What Myanmar Unicode is, how it differs from the legacy Zawgyi encoding, and why standard Unicode matters for search, sorting and cross-platform text.",
+    "Learn why Myanmar Unicode typing matters for Burmese keyboard practice, how Zawgyi differs and why text can look right but fail in search.",
   alternates: { canonical: "/myanmar-unicode" },
   openGraph: {
-    title: "Myanmar Unicode explained",
+    title: "Myanmar Unicode typing and how it differs from Zawgyi",
     description:
       "Myanmar Unicode vs Zawgyi: what the difference is and why it matters.",
     url: "/myanmar-unicode",
@@ -28,14 +28,14 @@ export default function MyanmarUnicodePage() {
       <JsonLd
         data={techArticleSchema({
           path: "/myanmar-unicode",
-          headline: "Myanmar Unicode explained: Unicode vs Zawgyi",
+          headline: "Myanmar Unicode typing and how it differs from Zawgyi",
           description:
             "What Myanmar Unicode is, how it differs from the legacy Zawgyi encoding, and why standard Unicode matters.",
         })}
       />
       <ArticleHeader
         eyebrow="Myanmar Unicode"
-        title="Myanmar Unicode, and why it isn't Zawgyi"
+        title="Myanmar Unicode typing and how it differs from Zawgyi"
         lead="Myanmar text on the web comes in two incompatible flavours. Understanding the difference is the first step to typing Burmese that works everywhere."
       />
 

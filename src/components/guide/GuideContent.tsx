@@ -69,8 +69,8 @@ function EnglishGuide({ firstLessonId }: { firstLessonId: string }) {
     <div lang="en">
       <ArticleHeader
         eyebrow="Learner guide"
-        title="How to use MyanTyper"
-        lead="Start with guided physical-key practice, understand Visual-order input, then reduce the scaffolding as your muscle memory improves."
+        title="How to learn Myanmar typing with MyanTyper"
+        lead="Follow the highlighted keys on your physical keyboard, learn how Visual order works and practise with fewer hints as you gain confidence."
       />
 
       <Section title="Start practising">

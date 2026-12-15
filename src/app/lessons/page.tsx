@@ -3,9 +3,9 @@ import { Suspense } from "react";
 import { LessonBoard } from "@/components/lessons/LessonBoard";
 
 export const metadata: Metadata = {
-  title: "Free Myanmar & Burmese typing lessons",
+  title: "Free Myanmar Typing Lessons for Beginners",
   description:
-    "Progressive, open-source typing lessons for learning the Windows Myanmar Unicode keyboard, from key positions to fluent sentences.",
+    "Learn Burmese touch typing with guided finger placement, Myanmar Unicode drills and full sentences on the Windows Myanmar (Visual order) keyboard.",
   alternates: { canonical: "/lessons" },
   openGraph: { url: "/lessons" },
 };
@@ -17,7 +17,7 @@ export default function LessonsPage() {
         <div>
           <div className="mt-eyebrow mb-1">Curriculum</div>
           <h1 className="mt-display text-3xl text-ink">
-            Myanmar (Burmese) typing lessons
+            Myanmar typing lessons for beginners
           </h1>
           <p className="text-sm text-ink-soft mt-2 max-w-180 leading-relaxed">
             Start Burmese typing practice with complete Windows Myanmar
