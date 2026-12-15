@@ -43,6 +43,7 @@ export function TweaksPanel() {
 
   return (
     <HeaderPopover
+      panelClassName="w-[min(560px,calc(100vw-2rem))] max-h-[calc(100dvh-6rem)] overflow-y-auto"
       trigger={({ open, toggle, panelId }) => (
         <button
           type="button"
@@ -73,86 +74,65 @@ export function TweaksPanel() {
             </button>
           </header>
 
-          <Section label="Aesthetic" />
-          <fieldset className="mb-2">
-            <legend className="text-xs text-ink-soft mb-1">Theme</legend>
-            <div className="grid grid-cols-2 gap-2">
-              {Object.values(THEMES).map((theme) => (
-                <ThemeChoice
-                  key={theme.id}
-                  theme={theme}
-                  selected={tweaks.theme === theme.id}
-                  onSelect={() =>
-                    setTweaks({ theme: theme.id, accentIndex: 0 })
-                  }
-                />
-              ))}
+          <div className="grid gap-x-5 sm:grid-cols-2">
+            <div>
+              <Section label="Aesthetic" />
+              <fieldset className="mb-2">
+                <legend className="text-xs text-ink-soft mb-1">Theme</legend>
+                <div className="grid grid-cols-2 gap-2">
+                  {Object.values(THEMES).map((theme) => (
+                    <ThemeChoice
+                      key={theme.id}
+                      theme={theme}
+                      selected={tweaks.theme === theme.id}
+                      onSelect={() =>
+                        setTweaks({ theme: theme.id, accentIndex: 0 })
+                      }
+                    />
+                  ))}
+                </div>
+              </fieldset>
+              <Row label="Accent">
+                <div className="flex gap-2">
+                  {accentList.map((color, i) => (
+                    <button
+                      type="button"
+                      key={color}
+                      onClick={() => setTweaks({ accentIndex: i })}
+                      aria-label={`Accent ${i + 1}`}
+                      className={cn(
+                        "mt-action w-6 h-6 border hover:scale-110",
+                        tweaks.accentIndex === i
+                          ? "border-ink"
+                          : "border-border-soft hover:border-accent",
+                      )}
+                      style={{ background: color }}
+                    />
+                  ))}
+                </div>
+              </Row>
             </div>
-          </fieldset>
-          <Row label="Accent">
-            <div className="flex gap-2">
-              {accentList.map((color, i) => (
-                <button
-                  type="button"
-                  key={color}
-                  onClick={() => setTweaks({ accentIndex: i })}
-                  aria-label={`Accent ${i + 1}`}
-                  className={cn(
-                    "mt-action w-6 h-6 border hover:scale-110",
-                    tweaks.accentIndex === i
-                      ? "border-ink"
-                      : "border-border-soft hover:border-accent",
-                  )}
-                  style={{ background: color }}
-                />
-              ))}
-            </div>
-          </Row>
-
-          <Section label="Typography" />
-          <div className="mb-2">
-            <div className="text-xs text-ink-soft mb-1">Myanmar font</div>
-            <div className="grid grid-cols-2 gap-2">
-              {MYANMAR_FONTS.map((font) => (
-                <MyanmarFontChoice
-                  key={font.id}
-                  font={font}
-                  selected={tweaks.myanmarFont === font.id}
-                  onSelect={() => setTweaks({ myanmarFont: font.id })}
-                />
-              ))}
+            <div>
+              <Section label="Typography" />
+              <div className="mb-2">
+                <div className="text-xs text-ink-soft mb-1">Myanmar font</div>
+                <div className="grid grid-cols-2 gap-2">
+                  {MYANMAR_FONTS.map((font) => (
+                    <MyanmarFontChoice
+                      key={font.id}
+                      font={font}
+                      selected={tweaks.myanmarFont === font.id}
+                      onSelect={() => setTweaks({ myanmarFont: font.id })}
+                    />
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
-
-          <Section label="Practice hands" />
-          <div className="grid grid-cols-[1fr_1.65fr_1fr] gap-1">
-            {(["outline", "semi", "off"] as const).map((mode) => (
-              <button
-                key={mode}
-                type="button"
-                aria-pressed={tweaks.handOverlay === mode}
-                className={cn(
-                  fontChoice({ selected: tweaks.handOverlay === mode }),
-                  "text-center text-xs",
-                )}
-                onClick={() => setTweaks({ handOverlay: mode })}
-              >
-                {mode === "outline"
-                  ? "Outline"
-                  : mode === "off"
-                    ? "No hands"
-                    : "Semi-transparent"}
-              </button>
-            ))}
-          </div>
-          <Section label="Audio" />
-          <Row label="Typewriter clicks">
-            <input
-              type="checkbox"
-              checked={tweaks.sound}
-              onChange={(e) => setTweaks({ sound: e.target.checked })}
-            />
-          </Row>
+          <p className="mt-2 border-t border-dashed border-border-soft pt-2 text-xs text-ink-soft">
+            Practice hands and typewriter sound are in the toolbar of every
+            practice session.
+          </p>
         </>
       )}
     </HeaderPopover>

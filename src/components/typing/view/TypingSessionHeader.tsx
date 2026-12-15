@@ -13,6 +13,7 @@ import type { Lesson } from "@/lib/lessons";
 import { trackLabel } from "@/lib/lessons";
 import { cn } from "@/lib/utils";
 import type { TypingSessionModel } from "../engine/types";
+import { PracticeToggles } from "./PracticeToggles";
 
 export function TypingSessionHeader({
   lesson,
@@ -40,6 +41,7 @@ export function TypingSessionHeader({
       </div>
       {!session.done && (
         <div className="flex shrink-0 flex-wrap items-center gap-1.5 lg:justify-end">
+          <PracticeToggles />
           <fieldset
             className="inline-grid grid-cols-2 border border-border-soft"
             aria-label="Prompt"
@@ -96,8 +98,8 @@ function ModeHelp() {
     <details className="group relative">
       <summary
         className="mt-action mt-action-outline flex h-10 w-10 cursor-pointer list-none items-center justify-center border border-border-soft text-ink sm:h-8 sm:w-8 [&::-webkit-details-marker]:hidden"
-        aria-label="Explain Keys and Reader modes"
-        title="Keys and Reader help"
+        aria-label="Explain practice controls"
+        title="Practice controls help"
       >
         <CircleHelp size={14} />
       </summary>
@@ -109,6 +111,15 @@ function ModeHelp() {
         <p className="mt-2">
           <strong className="text-ink">Reader</strong> shows natural Myanmar
           without the key-order rail. Use it for recall and fluency.
+        </p>
+        <p className="mt-2">
+          <strong className="text-ink">Hands</strong> draws the fingers over the
+          keyboard and moves the right one to each next key. Click to cycle:
+          Semi (shaded), Outline (lines only), Off.
+        </p>
+        <p className="mt-2">
+          <strong className="text-ink">Sound</strong> plays a typewriter click
+          on every keystroke.
         </p>
         <AppLink
           href="/guide#practice-modes"

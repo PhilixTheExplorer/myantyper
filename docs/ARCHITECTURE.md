@@ -165,8 +165,12 @@ finger column. During practice, `HandOverlay` measures rendered `data-key`
 boxes to place the SVG fingertips on the home row. The assigned finger reaches
 for the next key, with the opposite pinky for Shift and the right thumb for
 Space. New hints redirect motion from the current pose. Reduced motion shows
-the destination immediately. Tweaks stores the local choice of Outline,
-Semi-transparent (default), or No hands. The mistake notice names the required finger.
+the destination immediately. In the session toolbar, before the Keys/Reader
+switch, a hand button cycles the stored choice of
+Semi-transparent (default), Outline, or No hands, so the learner sees the
+keyboard while changing it; the typewriter-click toggle sits beside it for the
+same reason. The header's Tweaks popover keeps only global
+look-and-feel (theme, accent, Myanmar font). The mistake notice names the required finger.
 
 ### On-screen keyboard sizing
 
