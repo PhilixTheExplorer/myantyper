@@ -98,10 +98,11 @@ export function ReaderCarriage({
   return (
     <div
       className={cn(
-        "overflow-hidden leading-snug text-pretty",
+        "overflow-hidden text-pretty",
         compact
           ? "max-h-20 text-xl sm:max-h-24 sm:text-2xl"
           : "max-h-28 text-2xl sm:max-h-36 sm:text-4xl",
+        "leading-[1.9]",
       )}
     >
       <div
