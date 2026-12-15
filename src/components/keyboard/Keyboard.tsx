@@ -1,6 +1,7 @@
 "use client";
 
-import type { FingerColumn, KeyCap, KeyHint } from "@/lib/keyboard";
+import { useMemo, useRef } from "react";
+import type { Finger, FingerColumn, KeyCap, KeyHint } from "@/lib/keyboard";
 import {
   fingerForKey,
   fingerParts,
@@ -9,6 +10,7 @@ import {
   KB_ROWS,
 } from "@/lib/keyboard";
 import { cn } from "@/lib/utils";
+import { HandOverlay } from "./HandOverlay";
 
 interface Props {
   /** The next keystroke to highlight, or null when idle. */
@@ -19,34 +21,18 @@ interface Props {
   maxWidth?: number;
   /** Render the finger-colour key beneath the board. */
   legend?: boolean;
+  /** Overlay hands on the board that reach for the next key. */
+  hands?: boolean;
 }
 
-// Shift is pressed with the hand opposite the character key.
-const LEFT_KEYS = new Set([
-  "`",
-  "1",
-  "2",
-  "3",
-  "4",
-  "5",
-  "Q",
-  "W",
-  "E",
-  "R",
-  "T",
-  "A",
-  "S",
-  "D",
-  "F",
-  "G",
-  "Z",
-  "X",
-  "C",
-  "V",
-  "B",
-]);
-
 type ModRole = "shiftL" | "shiftR" | "enter" | "space" | "backspace";
+
+const MOD_KEY: Partial<Record<ModRole, string>> = {
+  shiftL: "SHIFTL",
+  shiftR: "SHIFTR",
+  enter: "ENTER",
+  space: "SPACE",
+};
 
 type Slot =
   | { t: "char"; cap: KeyCap; u: number }
@@ -118,27 +104,34 @@ export function Keyboard({
   pressedKeys,
   maxWidth,
   legend = false,
+  hands = false,
 }: Props) {
   const highlightKey = highlight?.key ?? null;
   const shiftActive = !!highlight?.shift;
+  // Shift is pressed with the hand opposite the character key.
   const activeShiftSide =
     shiftActive && highlightKey
-      ? LEFT_KEYS.has(highlightKey.toUpperCase())
+      ? fingerForKey(highlightKey)?.startsWith("l-")
         ? "R"
         : "L"
       : null;
 
   const rows = buildRows();
+  const fingerTargets = useMemo(
+    () => fingersFor(highlightKey, activeShiftSide),
+    [highlightKey, activeShiftSide],
+  );
+  const frameRef = useRef<HTMLDivElement>(null);
 
   return (
     <div className="flex flex-col gap-2">
       <div
-        className="mt-surface mt-kb-frame"
+        className={cn("mt-surface mt-kb-frame", hands && "mt-kb-frame-hands")}
         style={maxWidth ? { maxWidth } : undefined}
         // Key hints are announced elsewhere; hide the visual keyboard.
         aria-hidden
       >
-        <div className="mt-kb">
+        <div className="mt-kb" ref={frameRef}>
           {rows.map((row) => (
             <div
               key={row
@@ -180,9 +173,13 @@ export function Keyboard({
               })}
             </div>
           ))}
+          {hands && <HandOverlay boardRef={frameRef} targets={fingerTargets} />}
         </div>
       </div>
 
+      {hands && (
+        <div aria-hidden className="mt-hand-space" style={{ maxWidth }} />
+      )}
       {legend && (
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs tracking-widest uppercase text-ink-soft">
           {LEGEND.map((item) => (
@@ -202,6 +199,18 @@ export function Keyboard({
       )}
     </div>
   );
+}
+
+function fingersFor(
+  highlightKey: string | null,
+  activeShiftSide: "L" | "R" | null,
+): Map<Finger, string> {
+  const fingers = new Map<Finger, string>();
+  const finger = highlightKey ? fingerForKey(highlightKey) : null;
+  if (highlightKey && finger) fingers.set(finger, highlightKey.toUpperCase());
+  if (activeShiftSide === "L") fingers.set("l-pinky", "SHIFTL");
+  if (activeShiftSide === "R") fingers.set("r-pinky", "SHIFTR");
+  return fingers;
 }
 
 /** Resolve active/pressed state for a structural key from its role. */
@@ -262,6 +271,7 @@ function Keycap({
     <div
       className="mt-kb-key"
       style={{ gridColumn: `span ${span}` }}
+      data-key={cap.latin}
       data-finger={fingerAttr(cap.latin)}
       data-active={active}
       data-pressed={pressed}
@@ -309,11 +319,12 @@ function ModKey({
         align === "right" && "mt-kb-mod-right",
       )}
       style={{ gridColumn: `span ${span}` }}
+      data-key={role ? MOD_KEY[role] : undefined}
       data-finger={finger}
       data-active={active}
       data-pressed={pressed}
     >
-      {label}
+      <span>{label}</span>
     </div>
   );
 }

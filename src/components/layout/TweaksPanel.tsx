@@ -124,6 +124,27 @@ export function TweaksPanel() {
             </div>
           </div>
 
+          <Section label="Practice hands" />
+          <div className="grid grid-cols-[1fr_1.65fr_1fr] gap-1">
+            {(["outline", "semi", "off"] as const).map((mode) => (
+              <button
+                key={mode}
+                type="button"
+                aria-pressed={tweaks.handOverlay === mode}
+                className={cn(
+                  fontChoice({ selected: tweaks.handOverlay === mode }),
+                  "text-center text-xs",
+                )}
+                onClick={() => setTweaks({ handOverlay: mode })}
+              >
+                {mode === "outline"
+                  ? "Outline"
+                  : mode === "off"
+                    ? "No hands"
+                    : "Semi-transparent"}
+              </button>
+            ))}
+          </div>
           <Section label="Audio" />
           <Row label="Typewriter clicks">
             <input

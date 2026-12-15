@@ -3,6 +3,7 @@ import { segmentSyllables } from "@/lib/syllable";
 import { cn } from "@/lib/utils";
 import { formatDuration } from "@/lib/wpm";
 import { Keyboard } from "../../keyboard/Keyboard";
+import { useThemeTweaks } from "../../providers/ThemeProvider";
 import { StampSeal } from "../../ui/StampSeal";
 import type {
   Mistake,
@@ -16,6 +17,7 @@ export function TypingSessionPractice({
 }: {
   session: TypingSessionModel;
 }) {
+  const { tweaks } = useThemeTweaks();
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="relative mb-2 shrink-0 space-y-2">
@@ -81,6 +83,7 @@ export function TypingSessionPractice({
           highlight={session.expectedHint}
           pressedKeys={session.pressed}
           maxWidth={900}
+          hands={tweaks.handOverlay !== "off"}
           legend
         />
         <ParagraphPreview

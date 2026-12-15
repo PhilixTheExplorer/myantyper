@@ -19,6 +19,7 @@ export interface Tweaks {
   myanmarFont: MyanmarFontId;
   accentIndex: number;
   sound: boolean;
+  handOverlay: "outline" | "semi" | "off";
 }
 
 export const DEFAULT_TWEAKS: Tweaks = {
@@ -26,6 +27,7 @@ export const DEFAULT_TWEAKS: Tweaks = {
   myanmarFont: "masterpiece",
   accentIndex: 0,
   sound: true,
+  handOverlay: "semi",
 };
 
 export function normalizeTweaks(v: unknown): Tweaks {
@@ -54,6 +56,10 @@ export function normalizeTweaks(v: unknown): Tweaks {
     myanmarFont,
     accentIndex,
     sound: typeof raw.sound === "boolean" ? raw.sound : DEFAULT_TWEAKS.sound,
+    handOverlay:
+      raw.handOverlay === "outline" || raw.handOverlay === "off"
+        ? raw.handOverlay
+        : DEFAULT_TWEAKS.handOverlay,
   };
 }
 

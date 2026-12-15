@@ -161,7 +161,12 @@ Input rules:
 `fingerParts`, `fingerLabelForKey`, `HOME_KEYS`, `HOME_BUMP_KEYS`). It is keyed
 by the KB_ROWS latin label, so it describes the *physical* QWERTY board and is
 independent of the Myanmar layer. The on-screen keyboard tints each cap by
-finger column, and the mistake notice names the required finger in words.
+finger column. During practice, `HandOverlay` measures rendered `data-key`
+boxes to place the SVG fingertips on the home row. The assigned finger reaches
+for the next key, with the opposite pinky for Shift and the right thumb for
+Space. New hints redirect motion from the current pose. Reduced motion shows
+the destination immediately. Tweaks stores the local choice of Outline,
+Semi-transparent (default), or No hands. The mistake notice names the required finger.
 
 ### On-screen keyboard sizing
 

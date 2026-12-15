@@ -35,6 +35,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const html = document.documentElement;
     html.setAttribute("data-theme", tweaks.theme);
+    html.setAttribute("data-hand-overlay", tweaks.handOverlay);
     const fontStack = MYANMAR_FONTS.find(
       (f) => f.id === tweaks.myanmarFont,
     )?.stack;

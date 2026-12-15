@@ -478,7 +478,7 @@
   font-size: calc(var(--kb-unit) * 0.19);
   line-height: 1;
   letter-spacing: 0.05em;
-  opacity: 0.45;
+  opacity: 0.6;
 }
 
 .mt-kb-shift-badge {
@@ -507,6 +507,55 @@
   padding-right: calc(var(--kb-unit) * 0.16);
 }
 
+.mt-kb-frame-hands .mt-kb {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Keep the legends crisp above the translucent skin, including during presses. */
+.mt-kb-frame-hands .mt-kb-key span {
+  z-index: 2;
+}
+.mt-kb-frame-hands .mt-kb-glyph,
+.mt-kb-frame-hands .mt-kb-mod span {
+  position: relative;
+}
+
+.mt-hand-space {
+  width: 100%;
+  aspect-ratio: 8;
+}
+
+.mt-hands {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 140%;
+  z-index: 1;
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, black 75%, transparent 100%);
+}
+
+.mt-hand-fill {
+  fill: #e3a589;
+  opacity: 0.42;
+}
+[data-hand-overlay="outline"] .mt-hand-fill {
+  display: none;
+}
+.mt-hand-outline {
+  fill: none;
+  stroke: var(--mt-ink);
+  stroke-width: 0.053;
+  stroke-linejoin: round;
+  opacity: 0.61;
+}
+.mt-hand-pad {
+  fill: none;
+  stroke: var(--mt-keycap-active-ink);
+  stroke-width: 0.05;
+  opacity: 0.9;
+}
 .mt-kb-legend-dot {
   width: 8px;
   height: 8px;
