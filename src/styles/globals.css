@@ -94,6 +94,16 @@
   .mt-display {
     font-family: var(--mt-font-display);
   }
+
+  .mt-touch-only {
+    display: none;
+  }
+
+  @media (hover: none) and (pointer: coarse) {
+    .mt-touch-only {
+      display: block;
+    }
+  }
 }
 
 .mt-action {

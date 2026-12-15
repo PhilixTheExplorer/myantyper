@@ -9,6 +9,7 @@ import {
 import "./../styles/globals.css";
 import { AppHeader } from "@/components/layout/AppHeader";
 import { ChromeGate } from "@/components/layout/ChromeGate";
+import { KeyboardRequiredNotice } from "@/components/layout/KeyboardRequiredNotice";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { HistoryProvider } from "@/components/providers/HistoryProvider";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
@@ -123,6 +124,7 @@ export default function RootLayout({
             <div className="min-h-dvh relative">
               <div className="mx-auto flex min-h-dvh max-w-screen-xl flex-col px-4 pb-8 pt-3 sm:px-6 sm:pb-12 sm:pt-5 lg:px-8">
                 <AppHeader />
+                <KeyboardRequiredNotice />
                 {children}
                 <ChromeGate>
                   <SiteFooter />
