@@ -26,5 +26,4 @@ jobs:
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm lint
       - run: pnpm test
-      - run: pnpm build
       - run: pnpm cf:check

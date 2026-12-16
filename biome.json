@@ -7,7 +7,7 @@
   },
   "files": {
     "ignoreUnknown": true,
-    "includes": ["**", "!node_modules", "!.next", "!dist", "!build"]
+    "includes": ["**", "!node_modules", "!.next", "!dist", "!build", "!out"]
   },
   "formatter": {
     "enabled": true,
@@ -36,7 +36,7 @@
           "level": "error",
           "options": {
             "paths": {
-              "next/link": "Use AppLink from @/components/ui/AppLink, which disables prefetching to keep Vercel edge requests down."
+              "next/link": "Use AppLink from @/components/ui/AppLink to avoid prefetching every visible lesson."
             }
           }
         }

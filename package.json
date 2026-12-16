@@ -27,10 +27,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "cf:build": "node cloudflare/build.mjs",
     "cf:dev": "node cloudflare/check-local.mjs && wrangler dev --port 8787",
-    "cf:check": "pnpm cf:build && wrangler deploy --dry-run",
-    "start": "next start",
+    "cf:check": "pnpm build && wrangler deploy --dry-run",
     "lint": "biome check",
     "format": "biome format --write",
     "lint:fix": "biome check . --write",

@@ -21,10 +21,9 @@ statically generated:
 - Browser IndexedDB for session history and `localStorage` for visual preferences
 - WebAudio synthesis for feedback; no audio files
 
-Practice pages are generated from the finite curriculum at build time. The
-standard deployment uses a Next.js server to handle authentication and serve
-the configured response headers. A static export can preserve the signed-out
-experience but cannot provide the authentication route.
+Next.js exports pages and navigation payloads to `out/` at build time.
+Cloudflare serves the static assets and routes `/api/*` to the Worker
+for Google authentication and history sync.
 
 ## Architectural Principles
 
@@ -49,7 +48,7 @@ experience but cannot provide the authentication route.
 | Path | Responsibility |
 |---|---|
 | `src/app/` | Routes, metadata, static parameter generation, page composition |
-| `src/app/api/auth/[...all]/` | Better Auth request handler running on the Node.js runtime |
+| `cloudflare/worker.ts` | Better Auth and history sync HTTP handlers |
 | `src/components/` | Grouped by role: `layout/` (app chrome + tweaks), `providers/` (theme and history contexts), `ui/` (shared presentation primitives), `keyboard/` (on-screen board), and one folder per feature (`home/`, `lessons/`, `history/`, `free/`, `typing/`). A component used by a single feature lives in that feature's folder; only multi-consumer primitives live in `ui/` |
 | `src/components/account/` | Optional sign-in and account-session controls |
 | `src/components/typing/` | Practice-session feature slice with a public `index.ts` barrel and three internal layers: `engine/` (pure matching state machine, immutable target prep, shared types), `hooks/` (the thin `useTypingSession` adapter plus focused input/timer/audio/flash/persistence hooks), and `view/` (coordinator plus separated header/practice/completion presentation) |
@@ -281,17 +280,14 @@ that definition.
 
 ## Deployment Security
 
-`next.config.ts` applies the browser security-header baseline to every route:
+Cloudflare applies the security headers in `public/_headers` to static assets:
 Content Security Policy, clickjacking and MIME-sniffing protection, a restrictive
 permissions policy, cross-origin opener and resource policies, referrer policy,
 and HSTS.
 The production CSP only permits same-origin scripts, fonts, connections, and
 forms; inline scripts and styles remain allowed because the Next.js App Router
-emits them. Development additionally permits the local eval/WebSocket behavior
-required by hot reload.
-
-Static-export deployments reproduce these headers in their CDN or web-server
-configuration rather than receiving them from Next.js.
+emits them. The Worker sets cache and MIME-sniffing headers on authentication
+and history responses directly.
 
 ## Styling Contract
 

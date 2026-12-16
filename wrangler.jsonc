@@ -7,7 +7,7 @@
   "workers_dev": false,
   "preview_urls": false,
   "assets": {
-    "directory": "./build/cloudflare/out",
+    "directory": "./out",
     "html_handling": "drop-trailing-slash",
     "not_found_handling": "404-page",
     "run_worker_first": ["/api/*"],

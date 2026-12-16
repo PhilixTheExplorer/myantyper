@@ -111,8 +111,8 @@ The deeper runtime contracts and design decisions are documented in
 
 ### Requirements
 
-- Node.js 20 or newer
-- pnpm 11
+- Node.js 24
+- pnpm 12.29.0 (pinned in `package.json`)
 
 ```bash
 git clone https://github.com/PhilixTheExplorer/myantyper.git
@@ -121,22 +121,25 @@ pnpm install
 pnpm dev
 ```
 
-Open <http://localhost:3000>.
+Open <http://localhost:3000> for frontend development with hot reload.
 
 The local typing experience needs no environment variables. To enable optional
 Google sign-in and cross-device history sync:
 
-1. Create a free Neon Postgres database.
+1. Use a development Neon Postgres database with the current schema.
 2. Create Google OAuth web credentials with
-   `http://localhost:3000/api/auth/callback/google` as a local authorized
+   `http://localhost:8787/api/auth/callback/google` as a local authorized
    redirect URI. Use `https://your-domain.example/api/auth/callback/google` in
    production.
-3. Copy `.env.example` to `.env.local`, fill in the database and Google
+3. Copy `.env.example` to `.dev.vars`, fill in the database and Google
    credentials, and generate a random `BETTER_AUTH_SECRET` of at least 32
    characters.
-4. Run `pnpm db:migrate`, then restart `pnpm dev`.
+4. For an empty database, set the same development `DATABASE_URL` in
+   `.env.local` for Drizzle and run `pnpm db:migrate`.
+5. Run `pnpm build`, then `pnpm cf:dev`. Open <http://localhost:8787>.
+   Rebuild after editing frontend code or public assets.
 
-`BETTER_AUTH_URL` must be the app origin, such as `http://localhost:3000` or the
+`BETTER_AUTH_URL` must be the app origin, such as `http://localhost:8787` or the
 production origin.
 
 | Variable | Purpose |
@@ -155,10 +158,12 @@ Postgres through the authenticated history API.
 
 | Command | Purpose |
 | --- | --- |
-| `pnpm dev` | Run the development server |
+| `pnpm dev` | Run the frontend without Worker APIs |
 | `pnpm lint` | Check formatting and lint rules with Biome |
 | `pnpm test` | Run the Vitest suite |
-| `pnpm build` | Create a production build and type-check the app |
+| `pnpm build` | Type-check and export the site to `out/` |
+| `pnpm cf:dev` | Serve the export and APIs locally with Wrangler |
+| `pnpm cf:check` | Build once and dry-run Worker deployment |
 | `pnpm format` | Apply Biome formatting |
 | `pnpm db:generate` | Generate a Drizzle migration from the schema |
 | `pnpm db:migrate` | Apply pending Drizzle migrations |

@@ -1,5 +1,18 @@
-import * as history from "@/app/api/sync/history/route";
 import { getAuth } from "@/lib/auth/server";
+import { createHistorySyncHandlers } from "@/lib/sync/historyApi";
+import {
+  authenticatedHistoryUserId,
+  databaseHistorySyncRepository,
+} from "@/lib/sync/historyServer";
+
+const history = createHistorySyncHandlers({
+  authenticatedUserId: authenticatedHistoryUserId,
+  repository: databaseHistorySyncRepository,
+  reportError(operation, error) {
+    const errorName = error instanceof Error ? error.name : "UnknownError";
+    console.error(`History sync ${operation} failed (${errorName}).`);
+  },
+});
 
 interface Bindings {
   ASSETS: { fetch(request: Request): Promise<Response> };
@@ -22,7 +35,7 @@ export default {
     if (pathname.startsWith("/api/auth/")) {
       result = await getAuth().handler(request);
     } else if (pathname === "/api/sync/history") {
-      result = await (method === "GET" ? history.GET : history.POST)(request);
+      result = await history[method](request);
     } else {
       return new Response(null, { status: 404 });
     }

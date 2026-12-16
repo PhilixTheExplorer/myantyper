@@ -62,11 +62,12 @@ assistive technology, and steps that exposed the problem when possible.
 
 ```bash
 pnpm install
-pnpm dev          # http://localhost:3000
+pnpm dev          # frontend at http://localhost:3000
 pnpm test         # Vitest
 pnpm lint         # biome lint
 pnpm format       # biome format
-pnpm build        # production build and TypeScript check
+pnpm build        # static export and TypeScript check
+pnpm cf:dev       # serve the export with APIs on port 8787 (see README)
 ```
 
 ## Code of conduct
