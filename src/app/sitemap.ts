@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 import { LESSONS } from "@/lib/lessons";
 import { SITE_URL } from "@/lib/site";
 
+export const dynamic = "force-static";
+
 /** Static content routes worth indexing (history is a personal dashboard). */
 const STATIC_ROUTES = [
   "",

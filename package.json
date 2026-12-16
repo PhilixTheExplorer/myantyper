@@ -27,6 +27,9 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "cf:build": "node cloudflare/build.mjs",
+    "cf:dev": "node cloudflare/check-local.mjs && wrangler dev --port 8787",
+    "cf:check": "pnpm cf:build && wrangler deploy --dry-run",
     "start": "next start",
     "lint": "biome check",
     "format": "biome format --write",
@@ -64,6 +67,7 @@
     "lefthook": "^2.3.3",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "wrangler": "^4.173.1"
   }
 }

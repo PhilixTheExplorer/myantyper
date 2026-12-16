@@ -3,7 +3,7 @@ import { A, Article, ArticleHeader, Section } from "@/components/ui/Article";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { PRIVACY_EMAIL, techArticleSchema } from "@/lib/site";
 
-const LAST_UPDATED = "24 July 2026";
+const LAST_UPDATED = "16 December 2026";
 
 export const metadata: Metadata = {
   title: { absolute: "Privacy Policy: MyanTyper" },
@@ -127,13 +127,13 @@ export default function PrivacyPage() {
           .
         </p>
         <p>
-          <strong>Vercel</strong> hosts and delivers MyanTyper. It processes
+          <strong>Cloudflare</strong> hosts and delivers MyanTyper. It processes
           ordinary request metadata such as IP address, browser user-agent,
           requested route, timestamps, and response status for delivery,
           security, troubleshooting, and reliability. MyanTyper does not use
           this information for advertising or behavioral analytics. See{" "}
-          <A href="https://vercel.com/legal/privacy-notice">
-            Vercel&apos;s Privacy Notice
+          <A href="https://www.cloudflare.com/privacypolicy/">
+            Cloudflare&apos;s Privacy Policy
           </A>
           .
         </p>
