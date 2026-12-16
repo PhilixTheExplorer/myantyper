@@ -1,8 +1,10 @@
+import type { Metadata } from "next";
 import { HomeStats } from "@/components/home/HomeStats";
 import { AppLink } from "@/components/ui/AppLink";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { StampSeal } from "@/components/ui/StampSeal";
 import { firstLessonByTrack, LESSON_TRACKS, LESSONS } from "@/lib/lessons";
+import { pageMetadata } from "@/lib/seo";
 import {
   GITHUB_ISSUES_URL,
   GITHUB_REPO_URL,
@@ -10,6 +12,52 @@ import {
   SITE_NAME,
   SITE_URL,
 } from "@/lib/site";
+
+const homeTitle = "Myanmar Typing Practice & Free Typing Tutor";
+
+export const metadata: Metadata = pageMetadata({
+  path: "/",
+  title: { absolute: `${homeTitle} | MyanTyper` },
+  description: `Learn with a free Myanmar typing tutor. Practise the Windows Myanmar keyboard in ${LESSONS.length} Burmese Unicode lessons, then test your speed and accuracy. No sign-up needed.`,
+  socialTitle: homeTitle,
+});
+
+const FAQ = [
+  {
+    question: "Is MyanTyper a free Myanmar typing tutor?",
+    answer: `Yes. All ${LESSONS.length} Burmese typing lessons, the typing test and the keyboard guide are free, with no ads and no account required.`,
+    href: "/lessons",
+    link: "Browse the Myanmar typing lessons",
+  },
+  {
+    question: "How do I start learning Myanmar typing?",
+    answer:
+      "Start with Keyboard Foundations. Follow the highlighted keys and finger hints. Once you can repeat a line accurately, try Reader mode with fewer hints.",
+    href: "/guide",
+    link: "Read the bilingual learner guide",
+  },
+  {
+    question: "Which keyboard do I need?",
+    answer:
+      "Use a physical keyboard. The lessons follow the Windows Myanmar (Visual order) layout. For example, you press the key for the front vowel before the consonant.",
+    href: "/myanmar-keyboard",
+    link: "See the Myanmar keyboard layout",
+  },
+  {
+    question: "Can I practise with Zawgyi text?",
+    answer:
+      "Convert Zawgyi to Myanmar Unicode before pasting it into Free Type. The same word can look right on screen but produce the wrong key hints.",
+    href: "/myanmar-unicode",
+    link: "Learn how Unicode and Zawgyi differ",
+  },
+  {
+    question: "Can I test my typing speed without an account?",
+    answer:
+      "Yes. Start with the sample passage or paste your own Burmese text. When you finish, check your words per minute and accuracy. Sign in only if you want to sync your history across devices.",
+    href: "/free",
+    link: "Take the free typing test",
+  },
+];
 
 export default function HomePage() {
   const firstLesson = firstLessonByTrack("foundation");
@@ -49,6 +97,17 @@ export default function HomePage() {
           },
         }}
       />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: FAQ.map(({ question, answer }) => ({
+            "@type": "Question",
+            name: question,
+            acceptedAnswer: { "@type": "Answer", text: answer },
+          })),
+        }}
+      />
       <section className="grid grid-cols-1 lg:grid-cols-[1.6fr_1fr] gap-6 lg:gap-8 mb-10">
         <div className="mt-surface relative p-6 sm:p-9 min-h-70 sm:min-h-80">
           <div className="mt-eyebrow mb-4">Windows · Myanmar Unicode</div>
@@ -67,14 +126,15 @@ export default function HomePage() {
             with confidence.
           </p>
           <p className="mt-5 max-w-150 text-sm leading-relaxed text-ink-soft">
-            Learn the Windows Myanmar keyboard one key at a time. Work through{" "}
+            Learn the Windows Myanmar keyboard one key at a time. Our free
+            Myanmar typing tutor guides you through{" "}
             <AppLink
               href="/lessons"
               className="text-accent underline underline-offset-2"
             >
               {LESSONS.length} Burmese typing lessons
             </AppLink>{" "}
-            from your first home row drills to full sentences, or test your
+            from your first keystrokes to full sentences. You can also test your
             speed and accuracy with your own text.
           </p>
           <p
@@ -212,36 +272,7 @@ export default function HomePage() {
           centered
         />
         <div className="mt-surface divide-y divide-border-soft px-6">
-          {[
-            {
-              question: "How do I start learning Myanmar typing?",
-              answer:
-                "Start with Keyboard Foundations. Follow the highlighted keys and finger hints. Once you can repeat a line accurately, try Reader mode with fewer hints.",
-              href: "/guide",
-              link: "Read the bilingual learner guide",
-            },
-            {
-              question: "Which keyboard do I need?",
-              answer:
-                "Use a physical keyboard. The lessons follow the Windows Myanmar (Visual order) layout. For example, you press the key for the front vowel before the consonant.",
-              href: "/myanmar-keyboard",
-              link: "See the Myanmar keyboard layout",
-            },
-            {
-              question: "Can I practise with Zawgyi text?",
-              answer:
-                "Convert Zawgyi to Myanmar Unicode before pasting it into Free Type. The same word can look right on screen but produce the wrong key hints.",
-              href: "/myanmar-unicode",
-              link: "Learn how Unicode and Zawgyi differ",
-            },
-            {
-              question: "Can I test my typing speed without an account?",
-              answer:
-                "Yes. Start with the sample passage or paste your own Burmese text. When you finish, check your words per minute and accuracy. Sign in only if you want to sync your history across devices.",
-              href: "/free",
-              link: "Take the free typing test",
-            },
-          ].map(({ question, answer, href, link }) => (
+          {FAQ.map(({ question, answer, href, link }) => (
             <details key={href} className="py-4">
               <summary className="cursor-pointer text-ink">{question}</summary>
               <p className="mt-2 max-w-175 text-sm leading-relaxed text-ink-soft">

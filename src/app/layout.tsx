@@ -14,13 +14,14 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { HistoryProvider } from "@/components/providers/HistoryProvider";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { JsonLd } from "@/components/ui/JsonLd";
-import { LESSONS } from "@/lib/lessons";
 import { GITHUB_REPO_URL, SITE_NAME, SITE_URL } from "@/lib/site";
 
+// Only the default theme's fonts are preloaded; alternate themes load on use.
 const cutiveMono = Cutive_Mono({
   subsets: ["latin"],
   weight: "400",
   variable: "--font-cutive-mono",
+  preload: false,
 });
 
 const courierPrime = Courier_Prime({
@@ -39,39 +40,26 @@ const ibmPlexMono = IBM_Plex_Mono({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-ibm-plex-mono",
+  preload: false,
 });
 
 const jetBrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   weight: ["400", "500", "700"],
   variable: "--font-jetbrains-mono",
+  preload: false,
 });
 
-const homeTitle = "Myanmar Typing Practice & Free Typing Test | MyanTyper";
-const homeDescription = `Practice Myanmar typing online with ${LESSONS.length} free Burmese Unicode lessons. Test your speed and accuracy on the Windows Myanmar keyboard. No ads or sign-up required.`;
-
+// No canonical or social tags here: they would leak onto noindex and 404
+// pages. Indexable pages declare their own through pageMetadata.
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: homeTitle,
+    default: SITE_NAME,
     template: "%s · MyanTyper",
   },
-  description: homeDescription,
   applicationName: SITE_NAME,
   manifest: "/site.webmanifest",
-  alternates: { canonical: "/" },
-  openGraph: {
-    siteName: SITE_NAME,
-    type: "website",
-    url: "/",
-    title: homeTitle,
-    description: homeDescription,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: homeTitle,
-    description: homeDescription,
-  },
   icons: {
     icon: [
       { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },

@@ -17,9 +17,9 @@ export function KeyboardRequiredNotice() {
       <div className="flex items-start gap-3">
         <Keyboard aria-hidden className="mt-0.5 size-5 shrink-0 text-accent" />
         <div>
-          <h2 id="keyboard-required-title" className="mt-eyebrow mb-1 text-ink">
+          <p id="keyboard-required-title" className="mt-eyebrow mb-1 text-ink">
             Physical keyboard required
-          </h2>
+          </p>
           <p className="text-sm leading-relaxed text-ink-soft">
             MyanTyper teaches the Windows Myanmar (Visual order) keyboard, so
             practice sessions only respond to a real keyboard. Open this site on

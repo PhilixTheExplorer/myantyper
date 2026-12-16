@@ -61,21 +61,29 @@ export function LessonBoard() {
 
   return (
     <section className="mb-12">
-      <div className="mb-5 flex gap-2 overflow-x-auto pb-1">
+      <nav
+        aria-label="Lesson tracks"
+        className="mb-5 flex gap-2 overflow-x-auto pb-1"
+      >
         {LESSON_TRACKS.map((track) => {
           const active = track.id === selectedTrack.id;
           return (
-            <button
+            <AppLink
               className={trackTab({ active })}
               key={track.id}
-              onClick={() => replaceCataloguePosition(track.id)}
-              type="button"
+              href={`/lessons/${track.id}`}
+              aria-current={active ? "true" : undefined}
+              onNavigate={(event) => {
+                // Switch in place on the board. New tabs open the full track.
+                event.preventDefault();
+                replaceCataloguePosition(track.id);
+              }}
             >
               {track.label}
-            </button>
+            </AppLink>
           );
         })}
-      </div>
+      </nav>
 
       <div className="mt-surface mb-5 px-4 py-4 sm:px-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
@@ -84,7 +92,12 @@ export function LessonBoard() {
               {units.length} units · {lessons.length} lessons
             </div>
             <h2 className="mt-display text-2xl text-ink leading-none">
-              {selectedTrack.label}
+              <AppLink
+                href={`/lessons/${selectedTrack.id}`}
+                className="hover:text-accent hover:underline"
+              >
+                {selectedTrack.label}
+              </AppLink>
             </h2>
           </div>
           <div className="sm:text-right">
@@ -177,15 +190,7 @@ export function LessonBoard() {
               </button>
               {open && (
                 <div className="border-t border-border-soft p-3 sm:p-4">
-                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                    {unit.lessons.map((lesson) => (
-                      <LessonCard
-                        key={lesson.id}
-                        lesson={lesson}
-                        stat={stats.get(lesson.id)}
-                      />
-                    ))}
-                  </div>
+                  <LessonGrid lessons={unit.lessons} />
                 </div>
               )}
             </section>
@@ -193,6 +198,21 @@ export function LessonBoard() {
         })}
       </div>
     </section>
+  );
+}
+
+export function LessonGrid({ lessons }: { lessons: readonly Lesson[] }) {
+  const { overview } = useHistory();
+  return (
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      {lessons.map((lesson) => (
+        <LessonCard
+          key={lesson.id}
+          lesson={lesson}
+          stat={overview.lessonStats.get(lesson.id)}
+        />
+      ))}
+    </div>
   );
 }
 

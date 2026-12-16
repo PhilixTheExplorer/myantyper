@@ -9,21 +9,19 @@ import {
 } from "@/components/ui/Article";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { firstLessonByTrack } from "@/lib/lessons";
+import { pageMetadata } from "@/lib/seo";
 import { techArticleSchema } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/myanmar-keyboard",
   title: "Myanmar Keyboard Layout for Windows (Visual Order)",
   description:
     "How the Windows Myanmar (Visual order) keyboard works, how to enable it, and why the front vowel is typed before its consonant.",
-  alternates: { canonical: "/myanmar-keyboard" },
-  openGraph: {
-    title: "Windows Myanmar keyboard layout (Visual order)",
-    description:
-      "How the standard Windows Myanmar keyboard layout works and how to enable it.",
-    url: "/myanmar-keyboard",
-    type: "article",
-  },
-};
+  socialTitle: "Windows Myanmar keyboard layout (Visual order)",
+  socialDescription:
+    "How the standard Windows Myanmar keyboard layout works and how to enable it.",
+  type: "article",
+});
 
 export default function MyanmarKeyboardPage() {
   const firstLesson = firstLessonByTrack("foundation");

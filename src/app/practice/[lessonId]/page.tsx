@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { TypingSession } from "@/components/typing";
-import { LESSONS, lessonById } from "@/lib/lessons";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { LESSONS, lessonById, trackLabel } from "@/lib/lessons";
+import { lessonBreadcrumbs, pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return LESSONS.map((l) => ({ lessonId: l.id }));
@@ -16,18 +18,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const lesson = lessonById(lessonId);
   if (!lesson) return {};
 
-  const title = `${lesson.unitTitle}: ${lesson.title}`;
-  const description = lesson.hint
-    ? `Practise ${lesson.title.toLowerCase()} for ${lesson.unitTitle}: ${lesson.hint}`
-    : `Practise ${lesson.title.toLowerCase()} for ${lesson.unitTitle} on the Windows Myanmar (Visual order) keyboard.`;
-  const path = `/practice/${lesson.id}`;
+  const lessonNumber = LESSONS.indexOf(lesson) + 1;
+  const title = `${lesson.title} · Myanmar Typing Lesson ${lessonNumber}`;
+  const hint = lesson.hint ?? lesson.unitTitle;
 
-  return {
+  return pageMetadata({
+    path: `/practice/${lesson.id}`,
     title,
-    description,
-    alternates: { canonical: path },
-    openGraph: { title, description, url: path },
-  };
+    description: `${lesson.title}. ${hint}. Myanmar typing lesson ${lessonNumber} of ${LESSONS.length} in ${trackLabel(lesson.track)}.`,
+    socialTitle: title,
+  });
 }
 
 export default async function PracticePage({ params }: Props) {
@@ -37,6 +37,12 @@ export default async function PracticePage({ params }: Props) {
 
   return (
     <main className="flex min-h-0 flex-1 flex-col">
+      <JsonLd
+        data={lessonBreadcrumbs(
+          { name: trackLabel(lesson.track), path: `/lessons/${lesson.track}` },
+          { name: lesson.title, path: `/practice/${lesson.id}` },
+        )}
+      />
       <TypingSession key={lesson.id} lesson={lesson} />
     </main>
   );

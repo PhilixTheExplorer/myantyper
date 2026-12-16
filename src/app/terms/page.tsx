@@ -1,22 +1,20 @@
 import type { Metadata } from "next";
 import { A, Article, ArticleHeader, Section } from "@/components/ui/Article";
 import { JsonLd } from "@/components/ui/JsonLd";
+import { pageMetadata } from "@/lib/seo";
 import { PRIVACY_EMAIL, techArticleSchema } from "@/lib/site";
 
 const LAST_UPDATED = "24 July 2026";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/terms",
   title: { absolute: "Terms of Service: MyanTyper" },
   description:
     "Terms for using MyanTyper and its optional Google account and history-sync features.",
-  alternates: { canonical: "/terms" },
-  openGraph: {
-    title: "MyanTyper Terms of Service",
-    description: "Terms for using MyanTyper and its optional account features.",
-    url: "/terms",
-    type: "website",
-  },
-};
+  socialTitle: "MyanTyper Terms of Service",
+  socialDescription:
+    "Terms for using MyanTyper and its optional account features.",
+});
 
 export default function TermsPage() {
   return (

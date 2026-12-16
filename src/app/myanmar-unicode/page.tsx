@@ -6,21 +6,19 @@ import {
   Section,
 } from "@/components/ui/Article";
 import { JsonLd } from "@/components/ui/JsonLd";
+import { pageMetadata } from "@/lib/seo";
 import { techArticleSchema } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/myanmar-unicode",
   title: "Myanmar Unicode Typing and How It Differs from Zawgyi",
   description:
     "Learn why Myanmar Unicode typing matters for Burmese keyboard practice, how Zawgyi differs and why text can look right but fail in search.",
-  alternates: { canonical: "/myanmar-unicode" },
-  openGraph: {
-    title: "Myanmar Unicode typing and how it differs from Zawgyi",
-    description:
-      "Myanmar Unicode vs Zawgyi: what the difference is and why it matters.",
-    url: "/myanmar-unicode",
-    type: "article",
-  },
-};
+  socialTitle: "Myanmar Unicode typing and how it differs from Zawgyi",
+  socialDescription:
+    "Myanmar Unicode vs Zawgyi: what the difference is and why it matters.",
+  type: "article",
+});
 
 export default function MyanmarUnicodePage() {
   return (

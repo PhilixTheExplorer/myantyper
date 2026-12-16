@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import { FreeTypeEntry } from "@/components/free/FreeTypeEntry";
 import { AppLink } from "@/components/ui/AppLink";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/free",
   title: "Free Myanmar Typing Speed Test with WPM and Accuracy",
   description:
     "Take a free Myanmar typing test with a sample passage or your own Burmese Unicode text. Check your words per minute (WPM) and accuracy without signing up.",
-  alternates: { canonical: "/free" },
-  openGraph: { url: "/free" },
-};
+  socialTitle: "Free Myanmar typing speed test",
+});
 
 export default function FreePage() {
   return (

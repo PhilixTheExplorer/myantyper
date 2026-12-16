@@ -2,21 +2,19 @@ import type { Metadata } from "next";
 import { GuideContent } from "@/components/guide/GuideContent";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { firstLessonByTrack } from "@/lib/lessons";
+import { pageMetadata } from "@/lib/seo";
 import { techArticleSchema } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/guide",
   title: "How to Learn Myanmar Typing",
   description:
     "Learn Myanmar typing step by step in English or Burmese. Follow the key hints, practise Visual order and try a passage in Reader mode.",
-  alternates: { canonical: "/guide" },
-  openGraph: {
-    title: "How to learn Myanmar typing with MyanTyper",
-    description:
-      "A bilingual guide to Visual-order Myanmar typing, practice modes, lessons, and Free Type.",
-    url: "/guide",
-    type: "article",
-  },
-};
+  socialTitle: "How to learn Myanmar typing with MyanTyper",
+  socialDescription:
+    "A bilingual guide to Visual-order Myanmar typing, practice modes, lessons, and Free Type.",
+  type: "article",
+});
 
 export default function GuidePage() {
   const firstLesson = firstLessonByTrack("foundation");

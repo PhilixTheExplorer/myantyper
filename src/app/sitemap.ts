@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { LESSONS } from "@/lib/lessons";
+import { LESSON_TRACKS, LESSONS } from "@/lib/lessons";
 import { SITE_URL } from "@/lib/site";
 
 export const dynamic = "force-static";
@@ -8,6 +8,7 @@ export const dynamic = "force-static";
 const STATIC_ROUTES = [
   "",
   "/lessons",
+  ...LESSON_TRACKS.map(({ id }) => `/lessons/${id}`),
   "/free",
   "/guide",
   "/about",

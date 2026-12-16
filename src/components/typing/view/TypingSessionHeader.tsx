@@ -9,7 +9,7 @@ import {
   RotateCcw,
 } from "lucide-react";
 import { AppLink } from "@/components/ui/AppLink";
-import type { Lesson } from "@/lib/lessons";
+import type { Lesson, LessonNeighbors } from "@/lib/lessons";
 import { trackLabel } from "@/lib/lessons";
 import { cn } from "@/lib/utils";
 import type { TypingSessionModel } from "../engine/types";
@@ -17,11 +17,13 @@ import { PracticeToggles } from "./PracticeToggles";
 
 export function TypingSessionHeader({
   lesson,
+  neighbors,
   exitHref,
   exitLabel,
   session,
 }: {
   lesson: Lesson;
+  neighbors?: LessonNeighbors;
   exitHref: string;
   exitLabel: string;
   session: TypingSessionModel;
@@ -30,9 +32,16 @@ export function TypingSessionHeader({
     <div className="mb-2 flex flex-col gap-2 lg:flex-row lg:items-center lg:justify-between">
       <div className="min-w-0">
         <div className="mt-eyebrow truncate">
-          {lesson.id === "free"
-            ? "FREE TYPE"
-            : trackLabel(lesson.track).toUpperCase()}{" "}
+          {lesson.id === "free" ? (
+            "FREE TYPE"
+          ) : (
+            <AppLink
+              href={`/lessons/${lesson.track}`}
+              className="hover:text-accent hover:underline"
+            >
+              {trackLabel(lesson.track).toUpperCase()}
+            </AppLink>
+          )}{" "}
           · {lesson.unitTitle}
         </div>
         <h1 className="mt-display truncate py-1 text-xl leading-normal text-ink sm:text-2xl">
@@ -40,7 +49,7 @@ export function TypingSessionHeader({
         </h1>
       </div>
       {!session.done && (
-        <div className="flex shrink-0 flex-wrap items-center gap-1.5 lg:justify-end">
+        <div className="relative flex shrink-0 flex-wrap items-center gap-1.5 lg:justify-end">
           <PracticeToggles />
           <fieldset
             className="inline-grid grid-cols-2 border border-border-soft"
@@ -63,7 +72,7 @@ export function TypingSessionHeader({
               <BookOpen size={13} />
             </ModeButton>
           </fieldset>
-          <ModeHelp />
+          <ModeHelp hint={lesson.hint} neighbors={neighbors} />
           <div className="flex gap-1.5">
             <IconButton
               label={session.timer.paused ? "Resume" : "Pause"}
@@ -93,9 +102,15 @@ export function TypingSessionHeader({
   );
 }
 
-function ModeHelp() {
+function ModeHelp({
+  hint,
+  neighbors,
+}: {
+  hint?: string;
+  neighbors?: LessonNeighbors;
+}) {
   return (
-    <details className="group relative">
+    <details className="group sm:relative">
       <summary
         className="mt-action mt-action-outline flex h-10 w-10 cursor-pointer list-none items-center justify-center border border-border-soft text-ink sm:h-8 sm:w-8 [&::-webkit-details-marker]:hidden"
         aria-label="Explain practice controls"
@@ -103,7 +118,12 @@ function ModeHelp() {
       >
         <CircleHelp size={14} />
       </summary>
-      <div className="absolute right-0 z-30 mt-2 w-72 border border-border-soft bg-bg p-4 text-xs leading-relaxed text-ink-soft shadow-lg">
+      <div className="absolute right-0 z-30 mt-2 max-h-[60dvh] w-72 max-w-full overflow-y-auto border border-border-soft bg-bg p-4 text-xs leading-relaxed text-ink-soft shadow-lg sm:max-w-none">
+        {neighbors && hint && (
+          <p className="mb-3 border-b border-dashed border-border-soft pb-3 text-ink">
+            {hint}
+          </p>
+        )}
         <p>
           <strong className="text-ink">Keys</strong> adds the physical input
           order. Use it while learning new sequences.
@@ -127,6 +147,29 @@ function ModeHelp() {
         >
           Read the learner guide
         </AppLink>
+        {neighbors && (
+          <nav
+            aria-label="Adjacent lessons"
+            className="mt-3 space-y-2 border-t border-dashed border-border-soft pt-3 text-accent"
+          >
+            {neighbors.previous && (
+              <AppLink
+                className="block hover:underline"
+                href={`/practice/${neighbors.previous.id}`}
+              >
+                Previous · {neighbors.previous.title}
+              </AppLink>
+            )}
+            {neighbors.next && (
+              <AppLink
+                className="block hover:underline"
+                href={`/practice/${neighbors.next.id}`}
+              >
+                Next · {neighbors.next.title}
+              </AppLink>
+            )}
+          </nav>
+        )}
       </div>
     </details>
   );

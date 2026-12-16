@@ -1,23 +1,20 @@
 import type { Metadata } from "next";
 import { A, Article, ArticleHeader, Section } from "@/components/ui/Article";
 import { JsonLd } from "@/components/ui/JsonLd";
+import { pageMetadata } from "@/lib/seo";
 import { PRIVACY_EMAIL, techArticleSchema } from "@/lib/site";
 
 const LAST_UPDATED = "16 December 2026";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/privacy",
   title: { absolute: "Privacy Policy: MyanTyper" },
   description:
     "How MyanTyper handles your data. Anonymous and local-first by default. An optional Google account enables cross-device history sync.",
-  alternates: { canonical: "/privacy" },
-  openGraph: {
-    title: "MyanTyper Privacy Policy",
-    description:
-      "Anonymous and local-first by default. An optional Google account enables cross-device history sync.",
-    url: "/privacy",
-    type: "website",
-  },
-};
+  socialTitle: "MyanTyper Privacy Policy",
+  socialDescription:
+    "Anonymous and local-first by default. An optional Google account enables cross-device history sync.",
+});
 
 export default function PrivacyPage() {
   return (

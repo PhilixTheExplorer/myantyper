@@ -3,6 +3,27 @@
 All notable changes to MyanTyper are documented in this file. The project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.4.0] - 2026-12-16
+
+### Added
+
+- Six shareable typing tracks with lesson cards and saved progress.
+- Lesson hints and links to adjacent drills in practice help.
+- Structured FAQ and breadcrumb data, plus a generated `llms.txt` guide.
+
+### Changed
+
+- Moved hosting to Cloudflare Workers with a static Next.js export.
+- Updated search titles and descriptions and added all six tracks to the sitemap.
+- Made all 142 lessons available in the initial HTML. The interactive board
+  replaces the directory once it loads, keeping the catalogue in one place.
+
+### Fixed
+
+- Improved Burmese text rendering in the social preview and gave the image
+  a new URL whenever its contents change.
+- Kept practice help within the screen when controls wrap on narrow displays.
+
 ## [0.3.0] - 2026-12-15
 
 ### Added

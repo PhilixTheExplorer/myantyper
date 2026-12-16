@@ -7,6 +7,7 @@ import {
   Section,
 } from "@/components/ui/Article";
 import { JsonLd } from "@/components/ui/JsonLd";
+import { pageMetadata } from "@/lib/seo";
 import {
   GITHUB_ISSUES_URL,
   GITHUB_REPO_URL,
@@ -14,19 +15,15 @@ import {
   techArticleSchema,
 } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/about",
   title: { absolute: "About MyanTyper: open-source Burmese typing tutor" },
   description:
     "MyanTyper is a free, open-source Burmese and Myanmar Unicode typing tutor with no ads, tracking, or required account.",
-  alternates: { canonical: "/about" },
-  openGraph: {
-    title: "About MyanTyper",
-    description:
-      "A free, open-source touch-typing tutor for the Windows Myanmar (Visual order) keyboard.",
-    url: "/about",
-    type: "website",
-  },
-};
+  socialTitle: "About MyanTyper",
+  socialDescription:
+    "A free, open-source touch-typing tutor for the Windows Myanmar (Visual order) keyboard.",
+});
 
 export default function AboutPage() {
   return (
