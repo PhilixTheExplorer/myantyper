@@ -289,6 +289,12 @@ forms; inline scripts and styles remain allowed because the Next.js App Router
 emits them. The Worker sets cache and MIME-sniffing headers on authentication
 and history responses directly.
 
+The `www` to apex redirect is a Cloudflare Redirect Rule, configured in the
+dashboard rather than this repository. It must match the hostname
+(`http.host eq "www.myantyper.com"`), never the full URL: Google's OAuth callback
+carries `https://www.googleapis.com/...` in its `scope` parameter, so a
+full-URL match sends the callback to Google and breaks sign-in.
+
 ## Styling Contract
 
 - Components use semantic CSS variables and Tailwind token aliases rather than
